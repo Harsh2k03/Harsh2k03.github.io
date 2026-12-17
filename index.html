@@ -296,12 +296,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <h2 class="title">Models that hold up outside the lab</h2>
       <p>I'm an M.Tech student in Computer Science and Engineering (Data Science and Analytics) at <b>MIT World Peace University, Pune</b>, after a B.Tech in Computer Science at KPGU, Vadodara.</p>
       <p>My research asks a practical question: <b>why do vision models that score well in testing fail at a new site, and how can they be fixed with few or no new labels?</b> I have studied it on waste sorting across facilities and on plant disease across crop species.</p>
-      <p>I also build applied projects in <b>NLP, speech and LLMs</b>, and I care about clean evaluation. On one project I found that most of the test set overlapped with the training photos, so I re-scored the model on clean images only.</p>
+      <p>I also build applied projects in <b>NLP, speech and LLMs</b>, and I care about clean evaluation. On one project I found that 434 of 437 test images were copies of training photos, so I flagged its score as unreliable instead of reporting it.</p>
     </div>
     <div class="stats rv" id="stats">
       <div class="stat"><b data-count="33800" data-suffix="+">33,800+</b><span>images in my cross-facility waste-sorting benchmark</span></div>
       <div class="stat"><b data-count="54305">54,305</b><span>leaf images curated from 14 crops</span></div>
-      <div class="stat"><b data-count="0.917" data-dec="3">0.917</b><span>Dice score for crack segmentation on unseen source photos</span></div>
+      <div class="stat"><b>+12.6</b><span>F1 points on unseen plant species with zero new labels</span></div>
       <div class="stat"><b data-count="47">47</b><span>Google Cloud skill badges, including BigQuery ML</span></div>
     </div>
   </div>
@@ -483,9 +483,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
      tags:['EfficientNet','ResNet-50','Few-shot fine-tuning','MLflow']},
     {cat:'cv', kick:'M.Tech Project · Team of 2 · 2026', t:'CrackVision', s:'Structural crack segmentation, severity scoring & 3D reconstruction',
      sum:'Segments cracks in building photos, scores their severity and rebuilds a 3D view, all in one Gradio web app.',
-     m:[['0.917','Dice on unseen source photos'],['0.847','IoU'],['87.5%','severity accuracy']],
-     b:['Engineered a ResUNet50 segmentation network (ResNet-50 encoder, CBAM attention bridge, attention-gate decoder) with Focal-Tversky loss on 4,372 annotated crack images, reaching 0.917 Dice / 0.847 IoU on test photos with unseen source images.',
-        'Found train–test leakage (378 of 437 test images shared a source photo with training) and re-evaluated the model on the 59 leak-free images.',
+     m:[['434/437','test images caught leaking from training'],['4,372','annotated crack images'],['87.5%','severity accuracy']],
+     b:['Engineered a ResUNet50 segmentation network (ResNet-50 encoder, CBAM attention bridge, attention-gate decoder) with Focal-Tversky loss on 4,372 annotated crack images.',
+        'Audited the evaluation: 434 of 437 test images were re-tinted or augmented copies of training photos, so the 0.93 test Dice overstates generalization. Wrote a photo-level leak checker; a photo-grouped split is the next step.',
         'Integrated 8-view test-time augmentation, CLIP zero-shot moisture detection, a four-factor severity scorer (87.5% accuracy on 120 labelled photos) and MiDaS depth estimation for 3D point-cloud reconstruction in a Gradio web app.'],
      tags:['Image segmentation','ResUNet','CLIP','MiDaS','Gradio']},
     {cat:'nlp', kick:'M.Tech Project · Team of 2 · 2026', t:'Voice Runner 3D', s:'Real-time voice-controlled game using speech recognition & NLP',
